@@ -1,4 +1,3 @@
-```markdown
 # CAI 4105: Applied Machine Learning Challenges
 
 End-to-end machine learning pipelines developed for **CAI 4105** at **Florida International University (Fall 2026)** by **Team 3** (Patricia Figueredo Ventura, Mario, Ronald, and Bianca). This repository covers supervised regression, imbalanced binary classification, and recommendation systems.
@@ -8,20 +7,28 @@ End-to-end machine learning pipelines developed for **CAI 4105** at **Florida In
 ## Repository Structure
 
 ```text
-├── challenge_1/                # Apartment Rental Price Prediction (Regression)
-│   ├── data/                   # Raw train/test datasets (excluded from Git if >100MB)
-│   ├── notebooks/              # EDA, feature engineering, CV tuning & error analysis
-│   └── submissions/            # Final test predictions
-├── challenge_2/                # E-Commerce Purchase Intent Prediction (Classification)
-│   ├── data/                   # Online shopper session data
-│   ├── notebooks/              # Imbalance handling, feature engineering & F1 threshold tuning
-│   └── submissions/            # Final test predictions (predictions.csv)
-├── challenge_3/                # Recommendation System (In Progress)
-│   ├── data/
-│   └── notebooks/
-├── environment.yml             # Conda environment specification
-└── README.md
-
+challenge_1/
+    final_challenge1_corrected.ipynb
+    challenge1_train.csv
+    challenge1_test.csv
+    predictions.csv
+    README.md
+    requirements.txt
+challenge_2/
+    Challenge2.ipynb
+    challenge2_train.csv
+    challenge2_test.csv
+    predictions.csv
+    README.md
+challenge_3/
+    Untitled.ipynb
+    challenge3_train.csv
+    challenge3_test.csv
+    predictions.csv
+    README.md
+    requirements.txt
+README.md
+requirements.txt
 ```
 
 ---
@@ -48,39 +55,31 @@ End-to-end machine learning pipelines developed for **CAI 4105** at **Florida In
 
 * **Champion Model:** Tuned `RandomForestClassifier` (`n_estimators=300`, `max_depth=15`, `min_samples_leaf=3`, `min_samples_split=4`, `max_features=0.5`, `class_weight='balanced_subsample'`) with an optimized decision threshold ($p \ge 0.510$), achieving a **0.6999 validation F1-score**.
 
-### 3. Challenge 3 — Recommendation System *(Upcoming)*
+### 3. Challenge 3 — Item Rating Prediction
 
-* **Objective:** Build and evaluate a personalized recommendation engine using user-item interaction data and item metadata.
-* **Planned Approach:**
-* Baseline popularity and similarity heuristics.
-* Collaborative filtering (matrix factorization / nearest-neighbor user-item modeling) and hybrid content-based features.
-* Ranking evaluation using precision/recall@K, MAP@K, or NDCG.
-
+* **Objective.** Predict ratings from 1 to 5 for user-item interactions using 7,500 training ratings across 200 users and 200 items.
+* **Models evaluated.** Mean-based baselines, user-based KNN, item-based KNN, matrix factorization, and Soft-Impute SVD, compared using five-fold validation RMSE.
+* **Selected model.** An 85% Soft-Impute SVD and 15% biased matrix-factorization blend with a mean validation RMSE of 0.8902.
+* **Submission.** [Challenge 3 notebook](challenge_3/Untitled.ipynb), [predictions](challenge_3/predictions.csv), and [setup and model details](challenge_3/README.md). The notebook fits the selected hybrid on all labeled ratings and exports 2,500 predictions.
 
 
 ---
 
 ## Setup & Reproducibility
 
-1. **Clone the repository:**
+Clone the repository and follow the setup instructions for the challenge you want to run.
+
 ```bash
-git clone [https://github.com/patriciafigueredo/CAI_4105_2026_Fall_Team_3.git](https://github.com/patriciafigueredo/CAI_4105_2026_Fall_Team_3.git)
+git clone https://github.com/patriciafigueredo2412/CAI_4105_2026_Fall_Team_3.git
 cd CAI_4105_2026_Fall_Team_3
-
 ```
 
+- [Challenge 1 setup](challenge_1/README.md)
+- [Challenge 2 setup](challenge_2/README.md)
+- [Challenge 3 setup](challenge_3/README.md)
 
-2. **Create and activate the Conda environment:**
-```bash
-conda env create -f environment.yml
-conda activate cai4105
+For Challenge 3, the verified environment uses Python 3.12.12 and `challenge_3/requirements.txt`. Launch JupyterLab from `challenge_3` and run `Untitled.ipynb` with the `Python (Challenge 3)` kernel.
 
-```
-
-
-*(Alternatively, install core dependencies directly: `pip install numpy pandas scikit-learn matplotlib seaborn jupyterlab`.)*
-3. **Run the notebooks:**
-Launch JupyterLab from the repository root and execute the notebooks in each `challenge_*/notebooks/` directory top-to-bottom.
 
 ---
 
@@ -89,7 +88,3 @@ Launch JupyterLab from the repository root and execute the notebooks in each `ch
 * **Language:** Python 3
 * **Data & ML:** `pandas`, `numpy`, `scikit-learn` (`Pipeline`, `ColumnTransformer`, `GridSearchCV`, `StratifiedKFold`)
 * **Visualization & Environment:** `matplotlib`, `seaborn`, JupyterLab, Anaconda, Git/GitHub
-
-```
-
-```
